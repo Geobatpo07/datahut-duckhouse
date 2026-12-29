@@ -17,8 +17,8 @@ Two layers, same split as ``tests/test_cli.py``:
 
 from __future__ import annotations
 
-from importlib.util import find_spec
 import os
+from importlib.util import find_spec
 
 import pytest
 from click.testing import CliRunner
