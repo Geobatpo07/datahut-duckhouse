@@ -113,6 +113,10 @@ def flight_server(tmp_path_factory):
             "ICEBERG_WAREHOUSE",
             "ICEBERG_WAREHOUSE_PATH",
             "ICEBERG_CATALOG_URI",
+            "ICEBERG_CATALOG_TYPE",
+            "ICEBERG_CATALOG",
+            "ICEBERG_NAMESPACE",
+            "ICEBERG_BRANCH",
             "DUCKDB_PATH",
             "FLIGHT_SERVER_HOST",
             "FLIGHT_SERVER_PORT",
@@ -123,6 +127,10 @@ def flight_server(tmp_path_factory):
     os.environ["ICEBERG_WAREHOUSE"] = ""
     os.environ["ICEBERG_WAREHOUSE_PATH"] = str(d / "wh")
     os.environ.pop("ICEBERG_CATALOG_URI", None)
+    os.environ["ICEBERG_CATALOG_TYPE"] = "sql"
+    os.environ["ICEBERG_CATALOG"] = "default"
+    os.environ["ICEBERG_NAMESPACE"] = "default"
+    os.environ["ICEBERG_BRANCH"] = "main"
     os.environ["DUCKDB_PATH"] = str(d / "duckhouse.duckdb")
     os.environ["FLIGHT_SERVER_HOST"] = "127.0.0.1"
     os.environ["FLIGHT_SERVER_PORT"] = str(port)

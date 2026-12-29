@@ -130,4 +130,11 @@ def dbt_cold_check() -> None:
 
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "check"
-    {"write": write, "check": check, "dbt-cold-check": dbt_cold_check}[mode]()
+    if mode == "write":
+        write()
+    elif mode == "check":
+        check()
+    elif mode == "dbt-cold-check":
+        dbt_cold_check()
+    else:
+        raise SystemExit(f"unknown mode: {mode}")
